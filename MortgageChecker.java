@@ -14,78 +14,74 @@ public class MortgageChecker {
         System.out.println("Let's get started!");
 
 
-        //Collect User Information
+        // Collect User Information
         System.out.println("Let's begin with collecting your details");
 
         System.out.println("What is your first name?");
         String first = scanner.nextLine();
         System.out.println("Hello " + first);
 
+        // Adding loops to do the first input validation checks
         System.out.println("What is your annual salary?");
         double salary = scanner.nextDouble();
+        while (salary <= 0) {
+            System.out.println("Invalid, salary must be greater than £0.");
+            System.out.println("Please enter your salary again.");
+            salary = scanner.nextDouble();
+        }
 
-        System.out.println("What is your deposit?");
-        double deposit = scanner.nextDouble();
-
-        System.out.println("What is the propperty price?");
+        System.out.println("What is the property price?");
         double propertyPrice = scanner.nextDouble();
+        while (propertyPrice <= 0) {
+            System.out.println("Invalid, property price must be greater than £0.");
+            System.out.println("Please enter your property price again.");
+            propertyPrice = scanner.nextDouble();
+        }
+
+        System.out.println("How much is your deposit?");
+        double deposit = scanner.nextDouble();
+        while (deposit < 0 || deposit > propertyPrice) {
+            System.out.println("Inavlid, deposit cannot be less than £0, or greater than the property price.");
+            System.out.println("Please enter your deposit again.");
+            deposit = scanner.nextDouble();
+        }
 
         System.out.println("What are your total monthly debts?");
         double monthlyDebts = scanner.nextDouble();
+        while (monthlyDebts < 0) {
+            System.out.println("Invalid, youur monthly debts must not be less than £0.");
+            System.out.println("Please enter your total monthly debts again.");
+            monthlyDebts = scanner.nextDouble();
+        }
 
         System.out.println("How many years would you like the mortgage for?");
-        int mortgageTerm = scanner.nextInt(); 
-
-        //Set Example Mortgage Interest Rate 
-        double interestRate = 4.5;
-
-        System.out.println("Thank you for providing your details, " + first + " So your salary is £" + salary + ", your deposit is £" + deposit + ", the property price is £ " + propertyPrice + ", your monthly debts are £" + monthlyDebts + ", and you want a mortgage term of " + mortgageTerm + " years. The interest rate is " + interestRate + "%");
-
-        // First validation checks (input)
-        if (salary <= 0) {
-            System.out.println("Invalid, salary must be greater than £0.");
+        int mortgageTerm = scanner.nextInt();
+        while (mortgageTerm <= 0) {
+            System.out.println("Invalid, your mortgage term must be more than 0 years.");
+            System.out.println("Please enter your mortage term in years again.");
+            mortgageTerm = scanner.nextInt();
         }
+        
+        System.out.println("Thank you for providing your details, " + first + " So your salary is £" + salary + ", your deposit is £" + deposit + ", the property price is £ " + propertyPrice + ", your monthly debts are £" + monthlyDebts + ", and you want a mortgage term of " + mortgageTerm + " years.");
 
-        if (propertyPrice <= 0 ) {
-            System.out.println("Invalid, the property price must be greater than £0.");
-        }
 
-        if (mortgageTerm <= 0) {
-            System.out.println("Invalid, your mortgage term must be greater than 0 years.");
-        }
+       
+        // Calculate mortgage affordability figures
 
-        if (deposit < 0 ) {
-            System.out.println("Invalid, deposit must be greater than £0.");
-        }
+        // Calculate deposit percentage 
+       double depositPercentage = (deposit / propertyPrice) * 100;
 
-        if (deposit > propertyPrice) {
-            System.out.println("Invalid, your deposit must not exceed the price of the property.");
-        }
-
-        if (monthlyDebts < 0 ) {
-            System.out.println("Invalid, your monthly debts should not be less than £0.");
-        }
-
-        // Second mortgage affordabiity and eligibility checks
-        //Deposit check
-        if (deposit < propertyPrice * 0.05) {
-            System.out.println("Inavlid, your deposit must be at least 5% of the property's price.");
-        }
-
-        //Monthly debts check
-        double monthlySalary = salary/12;
+        // Calculate monthly salary and max monthly debts
+        double monthlySalary = salary / 12;
         double maximumDebts = monthlySalary * 0.40;
-        if (monthlyDebts > maximumDebts) {
-            System.out.println("Your monthly debts  are too high compared to your monthly income.");
-        }
+        
 
-        // Borrowing capacity check (own rule 4.5)
+        // Calculate borrowing capacity (own rule 4.5)
         // Mortgage amount = property price - deposit
         double borrowingCapacity = salary * 4.5;
         double mortgageAmount = propertyPrice - deposit;
-        if (borrowingCapacity < mortgageAmount) {
-            System.out.println("Sorry, you cannot afford this mortgage due to insufficient borrowing capacity.");
-        }
+
+
 
         // Overall eligibility assesment
         if (salary <= 0 || deposit < 0 || propertyPrice <= 0 || mortgageTerm <= 0 || deposit > propertyPrice || monthlyDebts < 0 ) {
