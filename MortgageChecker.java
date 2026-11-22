@@ -84,15 +84,20 @@ public class MortgageChecker {
 
 
         // Overall eligibility assesment
-        if (salary <= 0 || deposit < 0 || propertyPrice <= 0 || mortgageTerm <= 0 || deposit > propertyPrice || monthlyDebts < 0 ) {
-            System.out.println("Your information is invalid. Please check your answers.");
-        } else if (deposit < propertyPrice * 0.05 || monthlyDebts > maximumDebts || borrowingCapacity < mortgageAmount) {
-            System.out.println("Unfortunately, you do not meet our mortgage eligibility criteria.");
+        
+        if (deposit < propertyPrice * 0.05) {
+            System.out.println("Sorry, your deposit is below the required 5%.");
+
+        } else if (monthlyDebts > maximumDebts) {
+            System.out.println("Sorry, your monthly debts are too high compared to your salary.");
+
+        } else if (borrowingCapacity < mortgageAmount) {
+            System.out.println("Sorry, your borriwng capacity is insufficient.");
+
         } else {
-            System.out.println("Congratulations, you meet our mortgage eligibility criteria.");
+            System.out.print("Congratulations, you meet out mortgage eligibility criteria.");
             System.out.println("Your estimated borrowing capacity is £ " + borrowingCapacity);
         }
-
 
 
     }
