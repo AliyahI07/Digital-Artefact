@@ -3,6 +3,8 @@ public class MortgageChecker {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner (System.in);
+        String choice;
+        do {
       
         // Welcome Screen
         System.out.println("============================");
@@ -77,7 +79,7 @@ public class MortgageChecker {
         
 
         // Calculate borrowing capacity (own rule 4.5)
-        // Mortgage amount = property price - deposit
+        // Calculate mortgage amount = property price - deposit
         double borrowingCapacity = salary * 4.5;
         double mortgageAmount = propertyPrice - deposit;
 
@@ -98,6 +100,21 @@ public class MortgageChecker {
             System.out.print("Congratulations, you meet out mortgage eligibility criteria.");
             System.out.println("Your estimated borrowing capacity is £ " + borrowingCapacity);
         }
+
+
+        // Ask the user if they want another assesment
+        scanner.nextLine();
+        System.out.println("Do you want to complete another mortgage assesment? (yes/no)");
+        choice = scanner.nextLine();
+
+        // Check the users answer
+        while (!choice.equals("yes") && !choice.equals("no")) {
+            System.out.println("Invalid choice, please enter yes or no.");
+            choice = scanner.nextLine();
+        }
+
+        // End of the do while
+    } while (choice.equals("yes"));
 
 
     }
