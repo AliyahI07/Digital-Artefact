@@ -1,5 +1,12 @@
 import java.util.Scanner;
 public class MortgageChecker {
+    // Global variables
+    static String first;
+    static double salary;
+    static double propertyPrice;
+    static double deposit;
+    static double monthlyDebts;
+    static int mortgageTerm;
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner (System.in);
@@ -15,15 +22,69 @@ public class MortgageChecker {
         System.out.println("-----------------------------");
         System.out.println("Let's get started!");
 
+        // Call Method 1
+        getUserDetails(scanner);
 
-        // Collect User Information
+        
+        // Calculate mortgage affordability figures
+        // Calculate deposit percentage 
+       double depositPercentage = (deposit / propertyPrice) * 100;
+
+        // Calculate monthly salary and max monthly debts
+        double monthlySalary = salary / 12;
+        double maximumDebts = monthlySalary * 0.40;
+        
+        // Calculate borrowing capacity (own rule 4.5)
+        // Calculate mortgage amount = property price - deposit
+        double borrowingCapacity = salary * 4.5;
+        double mortgageAmount = propertyPrice - deposit;
+
+
+        // Overall eligibility assesment
+        
+        if (deposit < propertyPrice * 0.05) {
+            System.out.println("Sorry, your deposit is below the required 5%.");
+
+        } else if (monthlyDebts > maximumDebts) {
+            System.out.println("Sorry, your monthly debts are too high compared to your salary.");
+
+        } else if (borrowingCapacity < mortgageAmount) {
+            System.out.println("Sorry, your borriwng capacity is insufficient.");
+
+        } else {
+            System.out.print("Congratulations, you meet out mortgage eligibility criteria.");
+            System.out.println("Your estimated borrowing capacity is £ " + borrowingCapacity);
+        }
+
+
+        // Ask the user if they want another assesment
+        scanner.nextLine();
+        System.out.println("Do you want to complete another mortgage assesment? (yes/no)");
+        choice = scanner.nextLine();
+
+        // Check the users answer
+        while (!choice.equals("yes") && !choice.equals("no")) {
+            System.out.println("Invalid choice, please enter yes or no.");
+            choice = scanner.nextLine();
+        }
+
+        // End of the do while
+    } while (choice.equals("yes"));
+
+
+    } // Closes main method
+
+    // METHOD 1 NEW - collects and validates user details
+    public static void getUserDetails(Scanner scanner) {
+    
+        // Collect user information
         System.out.println("Let's begin with collecting your details");
 
         System.out.println("What is your first name?");
         String first = scanner.nextLine();
         System.out.println("Hello " + first);
 
-        // Adding loops to do the first input validation checks
+        // Loops to validate
         System.out.println("What is your annual salary?");
         double salary = scanner.nextDouble();
         while (salary <= 0) {
@@ -63,60 +124,10 @@ public class MortgageChecker {
             System.out.println("Please enter your mortage term in years again.");
             mortgageTerm = scanner.nextInt();
         }
-        
-        System.out.println("Thank you for providing your details, " + first + " So your salary is £" + salary + ", your deposit is £" + deposit + ", the property price is £ " + propertyPrice + ", your monthly debts are £" + monthlyDebts + ", and you want a mortgage term of " + mortgageTerm + " years.");
+           System.out.println("Thank you for providing your details, " + first + " So your salary is £" + salary + ", your deposit is £" + deposit + ", the property price is £ " + propertyPrice + ", your monthly debts are £" + monthlyDebts + ", and you want a mortgage term of " + mortgageTerm + " years.");
 
-
-       
-        // Calculate mortgage affordability figures
-
-        // Calculate deposit percentage 
-       double depositPercentage = (deposit / propertyPrice) * 100;
-
-        // Calculate monthly salary and max monthly debts
-        double monthlySalary = salary / 12;
-        double maximumDebts = monthlySalary * 0.40;
-        
-
-        // Calculate borrowing capacity (own rule 4.5)
-        // Calculate mortgage amount = property price - deposit
-        double borrowingCapacity = salary * 4.5;
-        double mortgageAmount = propertyPrice - deposit;
+    } // Closes getUserDetails Method
 
 
 
-        // Overall eligibility assesment
-        
-        if (deposit < propertyPrice * 0.05) {
-            System.out.println("Sorry, your deposit is below the required 5%.");
-
-        } else if (monthlyDebts > maximumDebts) {
-            System.out.println("Sorry, your monthly debts are too high compared to your salary.");
-
-        } else if (borrowingCapacity < mortgageAmount) {
-            System.out.println("Sorry, your borriwng capacity is insufficient.");
-
-        } else {
-            System.out.print("Congratulations, you meet out mortgage eligibility criteria.");
-            System.out.println("Your estimated borrowing capacity is £ " + borrowingCapacity);
-        }
-
-
-        // Ask the user if they want another assesment
-        scanner.nextLine();
-        System.out.println("Do you want to complete another mortgage assesment? (yes/no)");
-        choice = scanner.nextLine();
-
-        // Check the users answer
-        while (!choice.equals("yes") && !choice.equals("no")) {
-            System.out.println("Invalid choice, please enter yes or no.");
-            choice = scanner.nextLine();
-        }
-
-        // End of the do while
-    } while (choice.equals("yes"));
-
-
-    }
-}
-    
+} // Closes MortgageChecker class
