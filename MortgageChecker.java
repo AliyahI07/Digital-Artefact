@@ -1,5 +1,6 @@
 import java.util.Scanner;
 public class MortgageChecker {
+    
     // Global variables
     static String first;
     static double salary;
@@ -86,7 +87,7 @@ public class MortgageChecker {
 
         // Loops to validate
         System.out.println("What is your annual salary?");
-        double salary = scanner.nextDouble();
+        salary = scanner.nextDouble();
         while (salary <= 0) {
             System.out.println("Invalid, salary must be greater than £0.");
             System.out.println("Please enter your salary again.");
@@ -94,7 +95,7 @@ public class MortgageChecker {
         }
 
         System.out.println("What is the property price?");
-        double propertyPrice = scanner.nextDouble();
+        propertyPrice = scanner.nextDouble();
         while (propertyPrice <= 0) {
             System.out.println("Invalid, property price must be greater than £0.");
             System.out.println("Please enter your property price again.");
@@ -102,7 +103,7 @@ public class MortgageChecker {
         }
 
         System.out.println("How much is your deposit?");
-        double deposit = scanner.nextDouble();
+        deposit = scanner.nextDouble();
         while (deposit < 0 || deposit > propertyPrice) {
             System.out.println("Inavlid, deposit cannot be less than £0, or greater than the property price.");
             System.out.println("Please enter your deposit again.");
@@ -110,7 +111,7 @@ public class MortgageChecker {
         }
 
         System.out.println("What are your total monthly debts?");
-        double monthlyDebts = scanner.nextDouble();
+        monthlyDebts = scanner.nextDouble();
         while (monthlyDebts < 0) {
             System.out.println("Invalid, youur monthly debts must not be less than £0.");
             System.out.println("Please enter your total monthly debts again.");
@@ -118,7 +119,7 @@ public class MortgageChecker {
         }
 
         System.out.println("How many years would you like the mortgage for?");
-        int mortgageTerm = scanner.nextInt();
+        mortgageTerm = scanner.nextInt();
         while (mortgageTerm <= 0) {
             System.out.println("Invalid, your mortgage term must be more than 0 years.");
             System.out.println("Please enter your mortage term in years again.");
