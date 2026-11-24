@@ -28,8 +28,8 @@ public class MortgageChecker {
 
         
         // Calculate mortgage affordability figures
-        // Calculate deposit percentage (will tell user how much their deposit covers--)
-       double depositPercentage = (deposit / propertyPrice) * 100;
+        // Call Method 2
+       double depositPercentage = calculateDepositPercentage();
 
         // Calculate monthly salary and max monthly debts
         double monthlySalary = salary / 12;
@@ -74,7 +74,7 @@ public class MortgageChecker {
 
     } // Closes main method
 
-    // METHOD 1 NEW - collects and validates user details
+    // METHOD 1 - collects and validates user details
     public static void getUserDetails(Scanner scanner) {
     
         // Collect user information
@@ -127,6 +127,13 @@ public class MortgageChecker {
            System.out.println("Thank you for providing your details, " + first + " So your salary is £" + salary + ", your deposit is £" + deposit + ", the property price is £ " + propertyPrice + ", your monthly debts are £" + monthlyDebts + ", and you want a mortgage term of " + mortgageTerm + " years.");
 
     } // Closes getUserDetails Method
+
+
+    // METHOD 2 - calculates deposit percentage
+    public static double calculateDepositPercentage() {
+        return (deposit / propertyPrice) * 100;
+
+    } // Closes calculateDepositPercentage Method
 
 
 
