@@ -1,7 +1,7 @@
 import java.util.Scanner;
 public class MortgageChecker {
     
-    // Global variables
+    // Global variables 
     static String first;
     static double salary;
     static double propertyPrice;
@@ -19,7 +19,7 @@ public class MortgageChecker {
         System.out.println("Mortgage Eligibility Checker");
         System.out.println("============================");
         System.out.println("Welcome!");
-        System.out.println("This programme will help you check your morgtage affordability and estimate how much you can borrow,.");
+        System.out.println("This programme will help you check your morgtage affordability and estimate how much you can borrow.");
         System.out.println("-----------------------------");
         System.out.println("Let's get started!");
 
@@ -28,7 +28,7 @@ public class MortgageChecker {
 
         
         // Calculate mortgage affordability figures
-        // Calculate deposit percentage 
+        // Calculate deposit percentage (will tell user how much their deposit covers--)
        double depositPercentage = (deposit / propertyPrice) * 100;
 
         // Calculate monthly salary and max monthly debts
@@ -53,7 +53,7 @@ public class MortgageChecker {
             System.out.println("Sorry, your borriwng capacity is insufficient.");
 
         } else {
-            System.out.print("Congratulations, you meet out mortgage eligibility criteria.");
+            System.out.println("Congratulations, you meet out mortgage eligibility criteria.");
             System.out.println("Your estimated borrowing capacity is £ " + borrowingCapacity);
         }
 
@@ -64,14 +64,13 @@ public class MortgageChecker {
         choice = scanner.nextLine();
 
         // Check the users answer
-        while (!choice.equals("yes") && !choice.equals("no")) {
+        while (!choice.equalsIgnoreCase("yes") && !choice.equalsIgnoreCase("no")) {
             System.out.println("Invalid choice, please enter yes or no.");
             choice = scanner.nextLine();
         }
 
         // End of the do while
-    } while (choice.equals("yes"));
-
+    } while (choice.equalsIgnoreCase("yes"));
 
     } // Closes main method
 
@@ -82,7 +81,7 @@ public class MortgageChecker {
         System.out.println("Let's begin with collecting your details");
 
         System.out.println("What is your first name?");
-        String first = scanner.nextLine();
+        first = scanner.nextLine();
         System.out.println("Hello " + first);
 
         // Loops to validate
