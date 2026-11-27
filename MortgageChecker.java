@@ -39,13 +39,18 @@ public class MortgageChecker {
         // Call Method 3
         double borrowingCapacity = calculateBorrowingCapacity();
 
+
         // Calculate mortgage amount = property price - deposit
         double mortgageAmount = propertyPrice - deposit;
 
 
         // Call Method 4
         checkEligibility(maximumDebts, borrowingCapacity, mortgageAmount);
-    
+
+        // Call Method 5
+        displayResults(depositPercentage, borrowingCapacity, mortgageAmount);
+
+
       
         // Ask the user if they want another assesment
         scanner.nextLine();
@@ -62,6 +67,7 @@ public class MortgageChecker {
     } while (choice.equalsIgnoreCase("yes"));
 
     } // Closes main method
+
 
     // METHOD 1 NEW - collects and validates user details
     public static void getUserDetails(Scanner scanner) {
@@ -149,6 +155,17 @@ public class MortgageChecker {
         }
 
     } // Closes checkEligibility Method
+
+    // METHOD 5 FINAL - displays the user's results
+    public static void displayResults(double depositPercentage, double borrowingCapacity, double mortgageAmount) {
+
+        System.out.println("Here are your mortgage assesment results");
+
+        System.out.println("Your deposit is " + depositPercentage + "% of the property price.");
+        System.out.println("Your estimated borrowing capacity is £" + borrowingCapacity);
+        System.out.println("The mortgage amount required is £" + mortgageAmount);
+
+    } // Closes displayResults Method
 
 
 
