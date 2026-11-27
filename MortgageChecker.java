@@ -43,23 +43,10 @@ public class MortgageChecker {
         double mortgageAmount = propertyPrice - deposit;
 
 
-        // Overall eligibility assesment
-        
-        if (deposit < propertyPrice * 0.05) {
-            System.out.println("Sorry, your deposit is below the required 5%.");
-
-        } else if (monthlyDebts > maximumDebts) {
-            System.out.println("Sorry, your monthly debts are too high compared to your salary.");
-
-        } else if (borrowingCapacity < mortgageAmount) {
-            System.out.println("Sorry, your borriwng capacity is insufficient.");
-
-        } else {
-            System.out.println("Congratulations, you meet out mortgage eligibility criteria.");
-            System.out.println("Your estimated borrowing capacity is £ " + borrowingCapacity);
-        }
-
-
+        // Call Method 4
+        checkEligibility(maximumDebts, borrowingCapacity, mortgageAmount);
+    
+      
         // Ask the user if they want another assesment
         scanner.nextLine();
         System.out.println("Do you want to complete another mortgage assesment? (yes/no)");
@@ -143,6 +130,25 @@ public class MortgageChecker {
         return salary * 4.5;
 
     } // Closes calculateBorrowwingCapacity Method
+
+
+    // METHOD 4 - checks overall mortgage elibility
+    public static void checkEligibility(double maximumDebts, double borrowingCapacity, double mortgageAmount) {
+         if (deposit < propertyPrice * 0.05) {
+            System.out.println("Sorry, your deposit is below the required 5%.");
+
+        } else if (monthlyDebts > maximumDebts) {
+            System.out.println("Sorry, your monthly debts are too high compared to your salary.");
+
+        } else if (borrowingCapacity < mortgageAmount) {
+            System.out.println("Sorry, your borriwng capacity is insufficient.");
+
+        } else {
+            System.out.println("Congratulations, you meet out mortgage eligibility criteria.");
+            System.out.println("Your estimated borrowing capacity is £ " + borrowingCapacity);
+        }
+
+    } // Closes checkEligibility Method
 
 
 
