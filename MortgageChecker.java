@@ -27,7 +27,8 @@ public class MortgageChecker {
         getUserDetails(scanner);
 
         
-        // Calculate mortgage affordability figures
+        // Calculate mortgage affordability figures:
+
         // Call Method 2
        double depositPercentage = calculateDepositPercentage();
 
@@ -35,9 +36,10 @@ public class MortgageChecker {
         double monthlySalary = salary / 12;
         double maximumDebts = monthlySalary * 0.40;
         
-        // Calculate borrowing capacity (own rule 4.5)
+        // Call Method 3
+        double borrowingCapacity = calculateBorrowingCapacity();
+
         // Calculate mortgage amount = property price - deposit
-        double borrowingCapacity = salary * 4.5;
         double mortgageAmount = propertyPrice - deposit;
 
 
@@ -74,7 +76,7 @@ public class MortgageChecker {
 
     } // Closes main method
 
-    // METHOD 1 - collects and validates user details
+    // METHOD 1 NEW - collects and validates user details
     public static void getUserDetails(Scanner scanner) {
     
         // Collect user information
@@ -134,6 +136,14 @@ public class MortgageChecker {
         return (deposit / propertyPrice) * 100;
 
     } // Closes calculateDepositPercentage Method
+
+
+    // METHOD 3 - calculates borrowing capacity
+    public static double calculateBorrowingCapacity() {
+        return salary * 4.5;
+
+    } // Closes calculateBorrowwingCapacity Method
+
 
 
 
