@@ -140,25 +140,42 @@ public class MortgageChecker {
 
     // METHOD 4 - checks overall mortgage elibility
     public static void checkEligibility(double maximumDebts, double borrowingCapacity, double mortgageAmount) {
-         if (deposit < propertyPrice * 0.05) {
-            System.out.println("Sorry, your deposit is below the required 5%.");
+     
+        // Added Arrays to store eligibility criteria and results,
+        // allowing the programme to check and display all three outcomes.
+        String[] eligibilityCriteria = {
+            "Deposit is at least 5%",
+            "Monthly debts are within the limit",
+            "Borrowing capacity is sufficient"
+        };
 
-        } else if (monthlyDebts > maximumDebts) {
-            System.out.println("Sorry, your monthly debts are too high compared to your salary.");
+        boolean[] eligibilityResults = new boolean[3];
 
-        } else if (borrowingCapacity < mortgageAmount) {
-            System.out.println("Sorry, your borriwng capacity is insufficient.");
+        eligibilityResults[0] = deposit >= propertyPrice * 0.05;
+        eligibilityResults[1] = monthlyDebts <= maximumDebts;
+        eligibilityResults[2] = borrowingCapacity >= mortgageAmount;
 
+        for (int i = 0; i < eligibilityCriteria.length; i++) {
+            if (eligibilityResults[i]) {
+                System.out.println(eligibilityCriteria[i] + ": PASSED");
+            } else {
+                System.out.println(eligibilityCriteria[i] + ": FAILED");
+            }
+        }
+
+        if (eligibilityResults[0] && eligibilityResults[1] && eligibilityResults[2]) {
+            System.out.println("Congratulations! You have passed all eligibility checks.");
         } else {
-            System.out.println("Congratulations, you meet out mortgage eligibility criteria.");
-            System.out.println("Your estimated borrowing capacity is £ " + borrowingCapacity);
+            System.out.println("Sorry, you did not pass all eligibility checks.");
         }
 
     } // Closes checkEligibility Method
 
+
     // METHOD 5 FINAL - displays the user's results
     public static void displayResults(double depositPercentage, double borrowingCapacity, double mortgageAmount) {
 
+        System.out.println("________________________________________");
         System.out.println("Here are your mortgage assesment results");
 
         System.out.println("Your deposit is " + depositPercentage + "% of the property price.");
