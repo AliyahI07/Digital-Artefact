@@ -26,9 +26,7 @@ public class MortgageChecker {
         // Call Method 1
         getUserDetails(scanner);
 
-        
         // Calculate mortgage affordability figures:
-
         // Call Method 2
        double depositPercentage = calculateDepositPercentage();
 
@@ -39,10 +37,8 @@ public class MortgageChecker {
         // Call Method 3
         double borrowingCapacity = calculateBorrowingCapacity();
 
-
         // Calculate mortgage amount = property price - deposit
         double mortgageAmount = propertyPrice - deposit;
-
 
         // Call Method 4
         checkEligibility(maximumDebts, borrowingCapacity, mortgageAmount);
@@ -50,8 +46,6 @@ public class MortgageChecker {
         // Call Method 5
         displayResults(depositPercentage, borrowingCapacity, mortgageAmount);
 
-
-      
         // Ask the user if they want another assesment
         scanner.nextLine();
         System.out.println("Do you want to complete another mortgage assesment? (yes/no)");
@@ -67,11 +61,10 @@ public class MortgageChecker {
     } while (choice.equalsIgnoreCase("yes"));
 
     } // Closes main method
-
-
+    
     // METHOD 1 NEW - collects and validates user details
     public static void getUserDetails(Scanner scanner) {
-    
+        
         // Collect user information
         System.out.println("Let's begin with collecting your details");
 
@@ -114,8 +107,8 @@ public class MortgageChecker {
 
         System.out.println("How many years would you like the mortgage for?");
         mortgageTerm = scanner.nextInt();
-        while (mortgageTerm <= 0) {
-            System.out.println("Invalid, your mortgage term must be more than 0 years.");
+        while (mortgageTerm <= 10) {
+            System.out.println("Invalid, your mortgage term must be more than 10 years.");
             System.out.println("Please enter your mortage term in years again.");
             mortgageTerm = scanner.nextInt();
         }
