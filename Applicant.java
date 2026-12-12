@@ -1,10 +1,12 @@
 public class Applicant {
 
+// Attributes
     private String first;
     private double salary;
     private double deposit;
     private double monthlyDebts;
 
+// Constructor
     public Applicant(String first, double salary, double deposit, double monthlyDebts) {
         this.first = first;
         this.salary = salary;
@@ -13,6 +15,7 @@ public class Applicant {
 
     }
 
+ // Getters
     public String getFirst() {
         return this.first;
     }
@@ -26,7 +29,7 @@ public class Applicant {
         return this.monthlyDebts;
     }
 
-
+ // Setters
     public void setFirst(String first) {
         this.first = first;
     }
@@ -40,7 +43,7 @@ public class Applicant {
         this.monthlyDebts = monthlyDebts;
     }
 
-
+ // toString()
     public String toString() {
         return "Applicant: " + first
         + ", Salary: £" + salary
