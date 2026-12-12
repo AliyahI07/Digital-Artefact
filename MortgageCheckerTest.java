@@ -73,7 +73,6 @@ public class MortgageCheckerTest {
         check("Borrowing capacity PASSED",
             borrowingCapacity >= mortgageAmount);
 
-
     }
 
 }
