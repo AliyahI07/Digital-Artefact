@@ -43,6 +43,11 @@ public class Applicant {
         this.monthlyDebts = monthlyDebts;
     }
 
+// Calculate the applicants max borrowing capacity(M3)
+    public double calculateBorrowingCapacity() {
+        return this.salary * 4.5;
+    }
+
  // toString()
     public String toString() {
         return "Applicant: " + first

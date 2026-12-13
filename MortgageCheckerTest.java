@@ -16,11 +16,9 @@ public class MortgageCheckerTest {
     // First test to calculate borroiwng capacity
     public static void testCalculateBorrowingCapacity() {
 
-        // Set salary to £25k
-        MortgageChecker.salary = 25000;
-
-        // Call actual BorrowingCapacity method
-        double actual = MortgageChecker.calculateBorrowingCapacity();
+        // Create Applicant object with test data
+        Applicant applicant = new Applicant("Test", 25000, 0, 0);
+        double actual = applicant.calculateBorrowingCapacity();
 
         // Check answer is £112.5k
         check ("Borrowing capacity is £112500", actual == 112500);
@@ -60,7 +58,15 @@ public class MortgageCheckerTest {
         MortgageChecker.monthlyDebts = 750;
 
         double maximumDebts = (MortgageChecker.salary / 12) * 0.40;
-        double borrowingCapacity = MortgageChecker.calculateBorrowingCapacity();
+
+        // Create Applicant object using the test data
+        Applicant applicant = new Applicant("Test",
+            MortgageChecker.salary,
+            MortgageChecker.deposit,
+            MortgageChecker.monthlyDebts);
+            
+        double borrowingCapacity = applicant.calculateBorrowingCapacity();
+    
         double mortgageAmount = MortgageChecker.propertyPrice - MortgageChecker.deposit;
 
         // Check each eligibility condition

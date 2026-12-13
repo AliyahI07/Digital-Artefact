@@ -23,8 +23,10 @@ public class MortgageChecker {
         System.out.println("-----------------------------");
         System.out.println("Let's get started!");
 
-        // Call Method 1
+        // Create Applicant and Mortgage objects using users details
         getUserDetails(scanner);
+        Applicant applicant = new Applicant(first, salary, deposit, monthlyDebts);
+        Mortgage mortgage = new Mortgage(propertyPrice, mortgageTerm);
 
         // Calculate mortgage affordability figures:
         // Call Method 2
@@ -34,8 +36,8 @@ public class MortgageChecker {
         double monthlySalary = salary / 12;
         double maximumDebts = monthlySalary * 0.40;
         
-        // Call Method 3
-        double borrowingCapacity = calculateBorrowingCapacity();
+        // Use Applicant object to calculate borrowing capacity
+        double borrowingCapacity = applicant.calculateBorrowingCapacity();
 
         // Calculate mortgage amount = property price - deposit
         double mortgageAmount = propertyPrice - deposit;
@@ -122,13 +124,6 @@ public class MortgageChecker {
         return (deposit / propertyPrice) * 100;
 
     } // Closes calculateDepositPercentage Method
-
-
-    // METHOD 3 - calculates borrowing capacity
-    public static double calculateBorrowingCapacity() {
-        return salary * 4.5;
-
-    } // Closes calculateBorrowwingCapacity Method
 
 
     // METHOD 4 - checks overall mortgage elibility
