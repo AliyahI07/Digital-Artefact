@@ -22,36 +22,45 @@ public class MortgageChecker {
         System.out.println("This programme will help you check your morgtage affordability and estimate how much you can borrow.");
         System.out.println("-----------------------------");
         System.out.println("Let's get started!");
+        
 
         // Create Applicant and Mortgage objects to organise applicant and mortgage details
         getUserDetails(scanner);
         Applicant applicant = new Applicant(first, salary, deposit, monthlyDebts);
         Mortgage mortgage = new Mortgage(propertyPrice, mortgageTerm);
 
+        
         // Calculate mortgage affordability figures:
         // Use Mortgage object to calculate deposit percentage
        double depositPercentage = mortgage.calculateDepositPercentage(deposit);
 
+
         // Calculate monthly salary and max monthly debts
         double monthlySalary = salary / 12;
         double maximumDebts = monthlySalary * 0.40;
+
         
         // Use Applicant object to calculate borrowing capacity
         double borrowingCapacity = applicant.calculateBorrowingCapacity();
 
+
         // Use Mortgage object to calculate the mortgage amount
         double mortgageAmount = mortgage.calculateMortgageAmount(deposit);
 
-        // Call Method 4
+
+        // Check users overall mortgage eligibility
         checkEligibility(maximumDebts, borrowingCapacity, mortgageAmount);
 
-        // Call Method 5
+
+        // Display affordability results 
         displayResults(depositPercentage, borrowingCapacity, mortgageAmount);
+
 
         // Ask the user if they want another assesment
         scanner.nextLine();
         System.out.println("Do you want to complete another mortgage assesment? (yes/no)");
         choice = scanner.nextLine();
+
 
         // Check the users answer
         while (!choice.equalsIgnoreCase("yes") && !choice.equalsIgnoreCase("no")) {
@@ -63,8 +72,9 @@ public class MortgageChecker {
     } while (choice.equalsIgnoreCase("yes"));
 
     } // Closes main method
+
     
-    // METHOD 1 NEW - collects and validates user details
+    // Collect and validate user details
     public static void getUserDetails(Scanner scanner) {
         
         // Collect user information
@@ -119,7 +129,7 @@ public class MortgageChecker {
     } // Closes getUserDetails Method
 
 
-    // METHOD 4 - checks overall mortgage elibility
+    // Check users eligibility against all 3 criteria
     public static void checkEligibility(double maximumDebts, double borrowingCapacity, double mortgageAmount) {
      
         // Added Arrays to store eligibility criteria and results,
@@ -153,7 +163,7 @@ public class MortgageChecker {
     } // Closes checkEligibility Method
 
 
-    // METHOD 5 FINAL - displays the user's results
+    // Displays the user's affordability results
     public static void displayResults(double depositPercentage, double borrowingCapacity, double mortgageAmount) {
 
         System.out.println("________________________________________");
