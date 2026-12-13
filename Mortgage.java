@@ -4,6 +4,7 @@ public class Mortgage {
     private double propertyPrice;
     private int mortgageTerm;
 
+
  //  Constructor
     public Mortgage(double propertyPrice, int mortgageTerm) {
         this.propertyPrice = propertyPrice;
@@ -26,6 +27,18 @@ public class Mortgage {
     }
     public void setMortgageTerm(int mortgageTerm) {
         this.mortgageTerm = mortgageTerm;
+    }
+
+
+ // Calculate the deposit percentage
+    public double calculateDepositPercentage(double deposit) {
+        return (deposit / this.propertyPrice) * 100;
+    }
+    
+
+ // Calculate the mortgage amount
+    public double calculateMortgageAmount(double deposit) {
+        return this.propertyPrice - deposit;
     }
 
 

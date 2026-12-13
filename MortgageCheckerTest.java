@@ -38,12 +38,11 @@ public class MortgageCheckerTest {
     // Second test to calculate deposit percentage
     public static void testCalculateDepositPercentage() {
 
-        // Set deposit to £2.5k and property price £50k
-        MortgageChecker.deposit = 2500;
-        MortgageChecker.propertyPrice = 50000;
+        // Create Mortgage object with test data
+        Mortgage mortgage = new Mortgage(50000, 25);
 
         // Call actual DepositPercentage method
-        double actual = MortgageChecker.calculateDepositPercentage();
+        double actual = mortgage.calculateDepositPercentage(2500);
 
         check ("Deposit percentage is 5%", actual == 5);
     }
@@ -56,6 +55,7 @@ public class MortgageCheckerTest {
         MortgageChecker.propertyPrice = 50000;
         MortgageChecker.deposit = 5000;
         MortgageChecker.monthlyDebts = 750;
+        MortgageChecker.mortgageTerm = 30;
 
         double maximumDebts = (MortgageChecker.salary / 12) * 0.40;
 
@@ -67,7 +67,9 @@ public class MortgageCheckerTest {
             
         double borrowingCapacity = applicant.calculateBorrowingCapacity();
     
-        double mortgageAmount = MortgageChecker.propertyPrice - MortgageChecker.deposit;
+        // Create Mortgage object using the test data
+        Mortgage mortgage = new Mortgage(MortgageChecker.propertyPrice, MortgageChecker.mortgageTerm);
+        double mortgageAmount = mortgage.calculateMortgageAmount(MortgageChecker.deposit);
 
         // Check each eligibility condition
         check("Deposit PASSED",

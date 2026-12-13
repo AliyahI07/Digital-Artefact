@@ -23,14 +23,14 @@ public class MortgageChecker {
         System.out.println("-----------------------------");
         System.out.println("Let's get started!");
 
-        // Create Applicant and Mortgage objects using users details
+        // Create Applicant and Mortgage objects to organise applicant and mortgage details
         getUserDetails(scanner);
         Applicant applicant = new Applicant(first, salary, deposit, monthlyDebts);
         Mortgage mortgage = new Mortgage(propertyPrice, mortgageTerm);
 
         // Calculate mortgage affordability figures:
-        // Call Method 2
-       double depositPercentage = calculateDepositPercentage();
+        // Use Mortgage object to calculate deposit percentage
+       double depositPercentage = mortgage.calculateDepositPercentage(deposit);
 
         // Calculate monthly salary and max monthly debts
         double monthlySalary = salary / 12;
@@ -39,8 +39,8 @@ public class MortgageChecker {
         // Use Applicant object to calculate borrowing capacity
         double borrowingCapacity = applicant.calculateBorrowingCapacity();
 
-        // Calculate mortgage amount = property price - deposit
-        double mortgageAmount = propertyPrice - deposit;
+        // Use Mortgage object to calculate the mortgage amount
+        double mortgageAmount = mortgage.calculateMortgageAmount(deposit);
 
         // Call Method 4
         checkEligibility(maximumDebts, borrowingCapacity, mortgageAmount);
@@ -117,13 +117,6 @@ public class MortgageChecker {
            System.out.println("Thank you for providing your details, " + first + " So your salary is £" + salary + ", your deposit is £" + deposit + ", the property price is £ " + propertyPrice + ", your monthly debts are £" + monthlyDebts + ", and you want a mortgage term of " + mortgageTerm + " years.");
 
     } // Closes getUserDetails Method
-
-
-    // METHOD 2 - calculates deposit percentage
-    public static double calculateDepositPercentage() {
-        return (deposit / propertyPrice) * 100;
-
-    } // Closes calculateDepositPercentage Method
 
 
     // METHOD 4 - checks overall mortgage elibility
