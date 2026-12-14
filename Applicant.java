@@ -1,12 +1,12 @@
 public class Applicant {
 
-// Attributes
+ // Attributes
     private String first;
     private double salary;
     private double deposit;
     private double monthlyDebts;
 
-// Constructor
+ // Constructor
     public Applicant(String first, double salary, double deposit, double monthlyDebts) {
         this.first = first;
         this.salary = salary;
@@ -43,19 +43,17 @@ public class Applicant {
         this.monthlyDebts = monthlyDebts;
     }
 
-// Calculate the applicants max borrowing capacity(M3)
+ // Calculate the applicant's max borrowing capacity
     public double calculateBorrowingCapacity() {
         return this.salary * 4.5;
     }
 
  // toString()
+    @Override
     public String toString() {
         return "Applicant: " + first
         + ", Salary: £" + salary
         + ", Deposit: £" + deposit
         + ", Monthly Debts: £" + monthlyDebts;
     }
-
-
-
 }

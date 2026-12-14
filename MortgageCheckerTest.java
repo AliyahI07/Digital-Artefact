@@ -4,7 +4,7 @@ public class MortgageCheckerTest {
     static int failed = 0;
     
     public static void check(String description, boolean condition) {
-        if(condition) {
+        if (condition) {
             passed++;
             System.out.println("PASS: " + description);
         } else {
@@ -13,18 +13,17 @@ public class MortgageCheckerTest {
         }
     }
 
-    // First test to calculate borroiwng capacity
+    // Test to calculate borrowing capacity
     public static void testCalculateBorrowingCapacity() {
 
         // Create Applicant object with test data
         Applicant applicant = new Applicant("Test", 25000, 0, 0);
         double actual = applicant.calculateBorrowingCapacity();
 
-        // Check answer is £112.5k
         check ("Borrowing capacity is £112500", actual == 112500);
     }
 
-    // Main Method
+    // Main
     public static void main(String[] args) {
 
         testCalculateBorrowingCapacity();
@@ -35,7 +34,7 @@ public class MortgageCheckerTest {
 
     }
 
-    // Second test to calculate deposit percentage
+    // Test to calculate deposit percentage
     public static void testCalculateDepositPercentage() {
 
         // Create Mortgage object with test data
@@ -47,7 +46,7 @@ public class MortgageCheckerTest {
         check ("Deposit percentage is 5%", actual == 5);
     }
 
-    // Third test to check mortgage eligibility
+    // Test to check mortgage eligibility
     public static void testCheckEligibility() {
 
         // Put in success test data
@@ -67,7 +66,7 @@ public class MortgageCheckerTest {
             
         double borrowingCapacity = applicant.calculateBorrowingCapacity();
     
-        // Create Mortgage object using the test data
+        // Create Mortgage object using test data
         Mortgage mortgage = new Mortgage(MortgageChecker.propertyPrice, MortgageChecker.mortgageTerm);
         double mortgageAmount = mortgage.calculateMortgageAmount(MortgageChecker.deposit);
 
@@ -80,7 +79,5 @@ public class MortgageCheckerTest {
 
         check("Borrowing capacity PASSED",
             borrowingCapacity >= mortgageAmount);
-
     }
-
 }

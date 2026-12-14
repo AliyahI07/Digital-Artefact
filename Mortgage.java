@@ -4,13 +4,11 @@ public class Mortgage {
     private double propertyPrice;
     private int mortgageTerm;
 
-
- //  Constructor
+ // Constructor
     public Mortgage(double propertyPrice, int mortgageTerm) {
         this.propertyPrice = propertyPrice;
         this.mortgageTerm = mortgageTerm;
     }
-
 
  // Getters
     public double getPropertyPrice() {
@@ -20,7 +18,6 @@ public class Mortgage {
         return this.mortgageTerm;
     }
 
-
  // Setters 
     public void setPropertyPrice(double propertyPrice) {
         this.propertyPrice = propertyPrice;
@@ -29,24 +26,20 @@ public class Mortgage {
         this.mortgageTerm = mortgageTerm;
     }
 
-
  // Calculate the deposit percentage
     public double calculateDepositPercentage(double deposit) {
         return (deposit / this.propertyPrice) * 100;
     }
     
-
  // Calculate the mortgage amount
     public double calculateMortgageAmount(double deposit) {
         return this.propertyPrice - deposit;
     }
 
-
  // toString()
+    @Override
     public String toString() {
         return "Property Price: £" + propertyPrice
         + ", Mortgage Term: " + mortgageTerm + " years";
     }
-
-
 }
