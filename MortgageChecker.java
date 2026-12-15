@@ -23,7 +23,7 @@ public class MortgageChecker {
         System.out.println("-----------------------------");
         System.out.println("Let's get started!");
         
-        // Create Applicant and Mortgage objects to organise applicant and mortgage details
+        // Applicant and Mortgage objects to organise applicant and mortgage details
         getUserDetails(scanner);
         Applicant applicant = new Applicant(first, salary, deposit, monthlyDebts);
         Mortgage mortgage = new Mortgage(propertyPrice, mortgageTerm);
@@ -160,4 +160,4 @@ public class MortgageChecker {
 
     }
     
-} // Closes MortgageChecker class
+}  // Closes MortgageChecker class
