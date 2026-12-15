@@ -6,7 +6,14 @@ The user's results are then displayed individually, showing whether they have pa
 to complete another assessment.
 The purpose of this application is to provide users with a simple and accessible way to estimate their mortgage affordability based on a set of predefined rules.
 
-How to Use the Programme
+Project Structure
+This project consists of four java files:
+- MortgageChecker.java = Main programme. Handles user input, input validation, mortgage eligibility checks and display results.
+- Applicant.java = OOP class that stores applicant details and calculates borrowing capacity.
+- Mortgage.java = OOP class that stores mortgage details and calculates deposit percentage.
+- MortgageCheckerTest.java = Automated testing class containing tests for borrowing capacity, deposit percentage, and eligibility.
+
+How to Use the Main Programme
 1. Run the MortgageChecker.java file
 2. Enter your first name when prompted
 3. Enter your annual salary
@@ -18,3 +25,9 @@ How to Use the Programme
 9. Choose Yes to complete another assesment and No to exit the programme
 
 The programme will validate numerical inputs and ask user to re enter values that do not meet the input requirements.
+
+How to Run Automated Tests
+1. Open MortgageCheckerTest.java file
+2. Run the file using the Java Run option
+3. The automated tests will run and display whether each passed or failed
+4. The final counter will display total of passed and failed checks.
